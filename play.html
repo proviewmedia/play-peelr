@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YTBV7M6D75"></script>
@@ -102,7 +102,7 @@
       "name": "Is Peelr free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Layer 1 is free across all 5 decks — 100 questions to try. Unlock Layers 2–5 (400+ deeper questions plus new ones every month) for $9.99 one-time lifetime, or $1.99 per month. No account required."
+        "text": "Layer 1 is free across all 5 decks — 100 questions to try. Unlock Layers 2–5 (400 deeper questions plus new ones every month) for $9.99 one-time lifetime, or $1.99 per month. No account required."
       }
     },
     {
@@ -160,8 +160,9 @@ html, body {
   --surface: #161414;
   --gold: #D4AF77;
   --cream: #F5F1EA;
-  --muted: #AAA096;
-  --dim: #6B625A;
+  --muted: #C4BBB0;
+  --dim: #A89E93;
+  --line: rgba(255,255,255,0.2);
   --friends: #D4AF77;
   --family: #9DBF9D;
   --coworkers: #8AADCF;
@@ -179,10 +180,16 @@ body {
 body.light-mode {
   --bg: #F5F0EA;
   --surface: #FFFFFF;
-  --gold: #8C6E3E;
+  --gold: #76571F;
   --cream: #1A1714;
   --muted: #4A4239;
-  --dim: #6B5F54;
+  --dim: #5F544A;
+  --line: rgba(26,23,20,0.25);
+  --friends: #76571F;
+  --family: #2F6B3A;
+  --coworkers: #1F5C93;
+  --lovers: #A63A52;
+  --strangers: #6D4A8C;
 }
 
 .screen {
@@ -200,7 +207,7 @@ body.light-mode {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  border-bottom: 1px solid var(--line);
   flex-shrink: 0;
   position: relative;
 }
@@ -241,7 +248,7 @@ body.light-mode {
 
 .footer {
   padding: 18px 24px;
-  border-top: 1px solid rgba(255,255,255,0.08);
+  border-top: 1px solid var(--line);
   flex-shrink: 0;
 }
 
@@ -252,7 +259,7 @@ body.light-mode {
 }
 
 .footer-nav a {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -285,9 +292,9 @@ body.light-mode {
 }
 
 .badge {
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold);
   margin-bottom: 16px;
@@ -355,7 +362,7 @@ body.light-mode {
 
 .deck-card {
   background: var(--surface);
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid var(--line);
   border-left: 4px solid var(--accent);
   border-radius: 12px;
   padding: 16px 20px;
@@ -374,7 +381,7 @@ body.light-mode {
 }
 
 .deck-desc {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   line-height: 1.4;
   font-weight: 300;
@@ -391,7 +398,7 @@ body.light-mode {
 
 .layer-row {
   background: var(--surface);
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid var(--line);
   border-radius: 12px;
   padding: 16px 20px;
   cursor: pointer;
@@ -423,7 +430,7 @@ body.light-mode {
 }
 
 .layer-desc {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--muted);
   font-weight: 300;
   line-height: 1.4;
@@ -450,7 +457,7 @@ body.light-mode {
   aspect-ratio: 5/7;
   max-height: calc(100dvh - 280px);
   background: var(--surface);
-  border: 1px solid rgba(255,255,255,0.1);
+  border: 1px solid var(--line);
   border-left: 4px solid var(--accent);
   border-radius: 20px;
   padding: 32px 28px;
@@ -471,9 +478,9 @@ body.light-mode .sponsored-card {
 }
 
 .sponsored-badge {
-  font-size: 9px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold);
   text-align: center;
@@ -499,7 +506,7 @@ body.light-mode .sponsored-card {
 }
 
 .sponsored-text {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--muted);
   line-height: 1.6;
   margin-bottom: 20px;
@@ -512,7 +519,7 @@ body.light-mode .sponsored-card {
   border-radius: 100px;
   color: var(--gold);
   text-decoration: none;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -530,9 +537,9 @@ body.light-mode .sponsored-card {
 }
 
 .category-label, .layer-label {
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--accent);
 }
@@ -559,7 +566,7 @@ body.light-mode .sponsored-card {
 }
 
 .swipe-hint {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--dim);
   font-weight: 400;
   text-align: center;
@@ -589,7 +596,7 @@ body.light-mode .sponsored-card {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.15);
+  border: 1px solid var(--line);
   background: transparent;
   color: var(--muted);
   font-size: 20px;
@@ -613,7 +620,7 @@ body.light-mode .sponsored-card {
 .nav-arrow:disabled {
   opacity: 0.3;
   cursor: not-allowed;
-  border-color: rgba(255,255,255,0.05);
+  border-color: var(--line);
 }
 
 .nav-arrow:disabled:hover {
@@ -622,7 +629,7 @@ body.light-mode .sponsored-card {
 }
 
 .question-counter {
-  font-size: 11px;
+  font-size: 14px;
   color: var(--dim);
   text-align: center;
   margin-top: 8px;
@@ -674,11 +681,12 @@ body.light-mode .sponsored-card {
 body.modern {
   --bg: #F2F2F7;
   --surface: #FFFFFF;
-  --gold: #8C6E3E;
+  --gold: #76571F;
   --cream: #000000;
   --muted: #4A4A4C;
-  --dim: #6E6E70;
-  --friends: #B8893F;
+  --dim: #5C5C5F;
+  --line: rgba(60,60,67,0.3);
+  --friends: #7D5A1E;
   --family: #1F7A37;
   --coworkers: #0050B3;
   --lovers: #C71F3D;
@@ -693,8 +701,14 @@ body.modern.light-mode {
   --surface: #1C1C1E;
   --gold: #D4A76A;
   --cream: #FFFFFF;
-  --muted: #8E8E93;
-  --dim: #48484A;
+  --muted: #B8B8BD;
+  --dim: #A5A5AA;
+  --line: rgba(255,255,255,0.22);
+  --friends: #D4AF77;
+  --family: #9DBF9D;
+  --coworkers: #8AADCF;
+  --lovers: #E09AAA;
+  --strangers: #C5B0D5;
 }
 
 body.modern .header {
@@ -730,12 +744,12 @@ body.modern.light-mode .footer {
 }
 
 body.modern .footer-nav a {
-  font-size: 10px;
+  font-size: 13px;
   letter-spacing: 0.02em;
 }
 
 body.modern .badge {
-  font-size: 11px;
+  font-size: 14px;
   letter-spacing: 0.04em;
   opacity: 1;
 }
@@ -841,7 +855,7 @@ body.modern.light-mode .layer-row:not(:last-child)::after {
 body.modern .layer-row:active { transform: none; background: rgba(120,120,128,0.08); }
 
 body.modern .layer-number {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   color: #FFFFFF;
   width: 30px;
@@ -877,7 +891,7 @@ body.modern .question-text {
 }
 
 body.modern .category-label, body.modern .layer-label {
-  font-size: 13px;
+  font-size: 15px;
   letter-spacing: 0.04em;
 }
 
@@ -897,10 +911,31 @@ body.modern .sponsored-cta {
   background: var(--gold);
   color: #FFFFFF;
   text-transform: none;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
+/* READABILITY AND ACCESS */
+@media (max-width: 350px) { #home .logo { font-size: 18px; } }
+body { font-weight: 400; }
+.question-text { font-size: 24px; font-weight: 400; line-height: 1.5; }
+.tagline, .deck-desc, .layer-desc { font-weight: 400; }
+.badge, .sponsored-badge { opacity: 1; }
+.deck-name, .layer-title { font-size: 18px; }
+.footer-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer { padding-top: 6px; padding-bottom: 6px; }
+.back-arrow, .menu-icon, .share-icon { min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+.back-arrow { left: 12px; } .menu-icon { right: 12px; } .share-icon { right: -10px; }
+.nav-arrow { color: var(--cream); border-color: var(--dim); }
+.nav-arrow:disabled { opacity: 0.45; border-color: var(--line); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 8px; }
+body.modern .footer-nav a { font-size: 13px; }
+body.modern.light-mode .layer-number, body.modern.light-mode .sponsored-cta { color: #000; }
+@media (orientation: landscape) and (max-height: 600px) {
+  .question-text { font-size: 20px; line-height: 1.35; }
+  .footer { padding-top: 0; padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
 </style>
 </head>
 <body>
@@ -909,13 +944,11 @@ body.modern .sponsored-cta {
 <a id="ios-app-link" href="https://apps.apple.com/app/peelr/id6759850540" target="_blank" rel="noopener"
    aria-label="Get Peelr on the App Store"
    onclick="gtag('event','ios_app_click',{source:'header'})"
-   style="position:fixed;top:14px;right:18px;z-index:50;display:flex;align-items:center;gap:6px;
-          padding:7px 12px;border:1px solid rgba(212,175,119,0.35);border-radius:100px;
-          background:rgba(11,10,10,0.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-          color:var(--gold);text-decoration:none;font-size:11px;font-weight:500;letter-spacing:0.06em;
-          text-transform:uppercase;transition:all 0.3s;-webkit-tap-highlight-color:transparent;"
-   onmouseover="this.style.borderColor='var(--gold)';this.style.background='rgba(212,175,119,0.12)'"
-   onmouseout="this.style.borderColor='rgba(212,175,119,0.35)';this.style.background='rgba(11,10,10,0.55)'">
+   style="position:fixed;top:14px;right:12px;z-index:50;display:flex;align-items:center;gap:6px;
+          padding:7px 10px;border:1px solid var(--gold);border-radius:100px;
+          background:var(--surface);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+          color:var(--gold);text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;
+          transition:all 0.3s;-webkit-tap-highlight-color:transparent;">
   <svg width="13" height="13" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
   <span id="ios-app-link-text" data-i18n="ios-app-cta">App Store</span>
 </a>
@@ -1054,7 +1087,7 @@ body.modern .sponsored-cta {
         <div class="layer-lock" style="color:var(--dim);margin-left:auto;display:flex;align-items:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
       </div>
     </div>
-    <p id="layer-free-note" data-i18n="layer-free-note" style="font-size:12px;color:var(--dim);text-align:center;margin-top:16px;line-height:1.5">Layer 1 is free. Unlock Layers 2–5 for $9.99 lifetime or $1.99/mo — new questions every month.</p>
+    <p id="layer-free-note" data-i18n="layer-free-note" style="font-size:14px;color:var(--dim);text-align:center;margin-top:16px;line-height:1.5">Layer 1 is free. Unlock Layers 2–5 for $9.99 lifetime or $1.99/mo. New questions every month.</p>
   </div>
   
   <div class="footer">
@@ -1110,68 +1143,68 @@ body.modern .sponsored-cta {
     <div style="max-width:600px;width:100%">
       <h1 style="font-size:28px;margin-bottom:40px;text-align:center" data-i18n="peel-title">The Peel</h1>
       
-      <div style="font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:16px" data-i18n="peel-language">THE LANGUAGE OF PEELR</div>
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:16px" data-i18n="peel-language">THE LANGUAGE OF PEELR</div>
       
       <div style="background:var(--surface);border-left:3px solid var(--gold);padding:20px;border-radius:8px;margin-bottom:16px">
         <div style="font-size:16px;font-weight:600;color:var(--cream);margin-bottom:8px" data-i18n="peel-term-peelers">Peelers</div>
-        <div style="font-size:13px;color:var(--muted);line-height:1.6" data-i18n="peel-term-peelers-desc">The people who play Peelr. If you're here, you're one of us.</div>
+        <div style="font-size:15px;color:var(--muted);line-height:1.6" data-i18n="peel-term-peelers-desc">The people who play Peelr. If you're here, you're one of us.</div>
       </div>
       
       <div style="background:var(--surface);border-left:3px solid var(--gold);padding:20px;border-radius:8px;margin-bottom:16px">
         <div style="font-size:16px;font-weight:600;color:var(--cream);margin-bottom:8px" data-i18n="peel-term-peel">A Peel</div>
-        <div style="font-size:13px;color:var(--muted);line-height:1.6" data-i18n="peel-term-peel-desc">One full session of the game. Not a round. Not a game. A Peel.</div>
+        <div style="font-size:15px;color:var(--muted);line-height:1.6" data-i18n="peel-term-peel-desc">One full session of the game. Not a round. Not a game. A Peel.</div>
       </div>
       
       <div style="background:var(--surface);border-left:3px solid var(--gold);padding:20px;border-radius:8px;margin-bottom:16px">
         <div style="font-size:16px;font-weight:600;color:var(--cream);margin-bottom:8px" data-i18n="peel-term-draw">The Draw</div>
-        <div style="font-size:13px;color:var(--muted);line-height:1.6" data-i18n="peel-term-draw-desc">Each individual question card. Every draw is a chance to go somewhere new.</div>
+        <div style="font-size:15px;color:var(--muted);line-height:1.6" data-i18n="peel-term-draw-desc">Each individual question card. Every draw is a chance to go somewhere new.</div>
       </div>
       
       <div style="background:var(--surface);border-left:3px solid var(--gold);padding:20px;border-radius:8px;margin-bottom:16px">
         <div style="font-size:16px;font-weight:600;color:var(--cream);margin-bottom:8px" data-i18n="peel-term-layers">The Layers</div>
-        <div style="font-size:13px;color:var(--muted);line-height:1.6" data-i18n="peel-term-layers-desc">Five depths, from surface to soul. Layer 1 is easy. Layer 5 requires something.</div>
+        <div style="font-size:15px;color:var(--muted);line-height:1.6" data-i18n="peel-term-layers-desc">Five depths, from surface to soul. Layer 1 is easy. Layer 5 requires something.</div>
       </div>
       
       <div style="background:var(--surface);border-left:3px solid var(--gold);padding:20px;border-radius:8px;margin-bottom:16px">
         <div style="font-size:16px;font-weight:600;color:var(--cream);margin-bottom:8px" data-i18n="peel-term-deep">Going Deep</div>
-        <div style="font-size:13px;color:var(--muted);line-height:1.6" data-i18n="peel-term-deep-desc">What happens when you stop asking how someone's doing and start asking who they are.</div>
+        <div style="font-size:15px;color:var(--muted);line-height:1.6" data-i18n="peel-term-deep-desc">What happens when you stop asking how someone's doing and start asking who they are.</div>
       </div>
       
       <div style="background:var(--surface);border-left:3px solid var(--gold);padding:20px;border-radius:8px;margin-bottom:16px">
         <div style="font-size:16px;font-weight:600;color:var(--cream);margin-bottom:8px" data-i18n="peel-term-soft">A Soft Peel</div>
-        <div style="font-size:13px;color:var(--muted);line-height:1.6" data-i18n="peel-term-soft-desc">Layers 1 and 2. A good place to start. No pressure.</div>
+        <div style="font-size:15px;color:var(--muted);line-height:1.6" data-i18n="peel-term-soft-desc">Layers 1 and 2. A good place to start. No pressure.</div>
       </div>
       
       <div style="background:var(--surface);border-left:3px solid var(--gold);padding:20px;border-radius:8px;margin-bottom:16px">
         <div style="font-size:16px;font-weight:600;color:var(--cream);margin-bottom:8px" data-i18n="peel-term-surface">The Surface</div>
-        <div style="font-size:13px;color:var(--muted);line-height:1.6" data-i18n="peel-term-surface-desc">Where most conversations live. Peelr exists to get you past it.</div>
+        <div style="font-size:15px;color:var(--muted);line-height:1.6" data-i18n="peel-term-surface-desc">Where most conversations live. Peelr exists to get you past it.</div>
       </div>
       
       <div style="background:var(--surface);border-left:3px solid var(--gold);padding:20px;border-radius:8px;margin-bottom:16px">
         <div style="font-size:16px;font-weight:600;color:var(--cream);margin-bottom:8px" data-i18n="peel-term-peeling">Peeling Someone</div>
-        <div style="font-size:13px;color:var(--muted);line-height:1.6" data-i18n="peel-term-peeling-desc">The act of playing Peelr with another person. The best verb we've ever owned.</div>
+        <div style="font-size:15px;color:var(--muted);line-height:1.6" data-i18n="peel-term-peeling-desc">The act of playing Peelr with another person. The best verb we've ever owned.</div>
       </div>
       
-      <div style="font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-top:40px;margin-bottom:16px" data-i18n="peel-story">WHY PEELR EXISTS</div>
-      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:16px" data-i18n="peel-p1">Most conversations never get past the surface. How was your day. What do you do. The usual. We sit across from people we care about and somehow never ask the questions that actually matter.</p>
-      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:16px" data-i18n="peel-p2">Peelr was built for those moments. The dinner that could go deeper. The road trip that needs a spark. The couple that's been together for years but still has layers left to discover. The coworkers who are more than their job titles. The stranger who might change how you see the world.</p>
-      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:16px" data-i18n="peel-p3">500 questions. 5 decks. 5 layers of depth. Every question is written with care. New ones arrive every month. No account needed. No data collected. Just open it and start peeling.</p>
-      <p style="font-size:15px;color:var(--cream);text-align:center;margin-top:28px;line-height:1.6" data-i18n="peel-quote-2">The best conversations don't happen by accident. They happen when someone asks the right question.</p>
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-top:40px;margin-bottom:16px" data-i18n="peel-story">WHY PEELR EXISTS</div>
+      <p style="font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:16px" data-i18n="peel-p1">Most conversations never get past the surface. How was your day. What do you do. The usual. We sit across from people we care about and somehow never ask the questions that actually matter.</p>
+      <p style="font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:16px" data-i18n="peel-p2">Peelr was built for those moments. The dinner that could go deeper. The road trip that needs a spark. The couple that's been together for years but still has layers left to discover. The coworkers who are more than their job titles. The stranger who might change how you see the world.</p>
+      <p style="font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:16px" data-i18n="peel-p3">500 questions. 5 decks. 5 layers of depth. Every question is written with care. New ones arrive every month. No account needed. No data collected. Just open it and start peeling.</p>
+      <p style="font-size:16px;color:var(--cream);text-align:center;margin-top:28px;line-height:1.6" data-i18n="peel-quote-2">The best conversations don't happen by accident. They happen when someone asks the right question.</p>
       
-      <div style="font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-top:40px;margin-bottom:16px" data-i18n="peel-support">SUPPORT</div>
-      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:20px" data-i18n="peel-support-text">Layer 1 is free; the deeper layers are part of Peelr Premium. If a draw meant something to you and you want to throw in extra, you can support it here:</p>
-      <a href="https://ko-fi.com/playpeelr" target="_blank" style="display:inline-block;padding:16px 32px;border:2px solid var(--gold);border-radius:100px;background:transparent;color:var(--gold);font-size:13px;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;transition:all 0.3s" data-i18n="peel-support-btn">Buy Us a Coffee ✦</a>
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-top:40px;margin-bottom:16px" data-i18n="peel-support">SUPPORT</div>
+      <p style="font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:20px" data-i18n="peel-support-text">Layer 1 is free; the deeper layers are part of Peelr Premium. If a draw meant something to you and you want to throw in extra, you can support it here:</p>
+      <a href="https://ko-fi.com/playpeelr" target="_blank" style="display:inline-block;padding:16px 32px;border:2px solid var(--gold);border-radius:100px;background:transparent;color:var(--gold);font-size:15px;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;text-decoration:none;transition:all 0.3s" data-i18n="peel-support-btn">Buy Us a Coffee ✦</a>
       
-      <div style="font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-top:40px;margin-bottom:16px" data-i18n="peel-find">FIND PEELR</div>
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-top:40px;margin-bottom:16px" data-i18n="peel-find">FIND PEELR</div>
       <div style="display:flex;flex-direction:column;gap:12px">
-        <a href="https://www.playpeelr.com" target="_blank" style="color:var(--muted);text-decoration:none;font-size:14px;transition:color 0.3s">playpeelr.com</a>
-        <a href="https://instagram.com/playpeelr" target="_blank" style="color:var(--muted);text-decoration:none;font-size:14px;transition:color 0.3s">@playpeelr on Instagram</a>
-        <a href="https://tiktok.com/@playpeelr" target="_blank" style="color:var(--muted);text-decoration:none;font-size:14px;transition:color 0.3s">@playpeelr on TikTok</a>
-        <a href="https://x.com/playpeelr" target="_blank" style="color:var(--muted);text-decoration:none;font-size:14px;transition:color 0.3s">@playpeelr on X</a>
+        <a href="https://www.playpeelr.com" target="_blank" style="color:var(--muted);text-decoration:none;font-size:16px;transition:color 0.3s">playpeelr.com</a>
+        <a href="https://instagram.com/playpeelr" target="_blank" style="color:var(--muted);text-decoration:none;font-size:16px;transition:color 0.3s">@playpeelr on Instagram</a>
+        <a href="https://tiktok.com/@playpeelr" target="_blank" style="color:var(--muted);text-decoration:none;font-size:16px;transition:color 0.3s">@playpeelr on TikTok</a>
+        <a href="https://x.com/playpeelr" target="_blank" style="color:var(--muted);text-decoration:none;font-size:16px;transition:color 0.3s">@playpeelr on X</a>
       </div>
       
       <div style="margin-top:40px;text-align:center">
-        <a href="https://www.playpeelr.com/privacy.html" target="_blank" style="color:var(--dim);text-decoration:none;font-size:12px;cursor:pointer;transition:color 0.3s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--dim)'" data-i18n="settings-privacy-link">Privacy & Terms</a>
+        <a href="https://www.playpeelr.com/privacy.html" target="_blank" style="color:var(--dim);text-decoration:none;font-size:14px;cursor:pointer;transition:color 0.3s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--dim)'" data-i18n="settings-privacy-link">Privacy & Terms</a>
       </div>
     </div>
   </div>
@@ -1196,28 +1229,28 @@ body.modern .sponsored-cta {
     <div style="max-width:600px;width:100%">
       <h1 style="font-size:28px;margin-bottom:32px;text-align:center" data-i18n="how-title">How to Peel</h1>
       
-      <div style="font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:16px" data-i18n="how-step-01">STEP 01</div>
-      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:28px">
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:16px" data-i18n="how-step-01">STEP 01</div>
+      <p style="font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:28px">
         <strong style="color:var(--cream)" data-i18n="how-step-01-title">Pick Your People</strong><br>
         <span data-i18n="how-step-01-desc">Choose who you're playing with — Friends, Family, Coworkers, Lovers, or Strangers.</span>
       </p>
       
-      <div style="font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="how-step-02">STEP 02</div>
-      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:28px">
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="how-step-02">STEP 02</div>
+      <p style="font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:28px">
         <strong style="color:var(--cream)" data-i18n="how-step-02-title">Choose Your Layer</strong><br>
         <span data-i18n="how-step-02-desc">Select a depth from Layer 1 (light and fun) to Layer 5 (soul level). You decide how deep.</span>
       </p>
       
-      <div style="font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="how-step-03">STEP 03</div>
-      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:28px">
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="how-step-03">STEP 03</div>
+      <p style="font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:28px">
         <strong style="color:var(--cream)" data-i18n="how-step-03-title">Pull a Draw and Answer</strong><br>
         <span data-i18n="how-step-03-desc">Swipe through questions one at a time. Read each one out loud. Everyone answers. There are no wrong answers.</span>
       </p>
       
-      <div style="font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-top:40px;margin-bottom:16px" data-i18n="how-things-to-know">A FEW THINGS TO KNOW</div>
-      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:8px" data-i18n="how-tip-1">• You can switch decks or layers by tapping the menu icon (⋮) on any card</p>
-      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:8px" data-i18n="how-tip-2">• Use swipe gestures or arrow buttons to navigate</p>
-      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:28px" data-i18n="how-tip-3">• There's no winning. There's only going deeper.</p>
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-top:40px;margin-bottom:16px" data-i18n="how-things-to-know">A FEW THINGS TO KNOW</div>
+      <p style="font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:8px" data-i18n="how-tip-1">• You can switch decks or layers by tapping the menu icon (⋮) on any card</p>
+      <p style="font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:8px" data-i18n="how-tip-2">• Use swipe gestures or arrow buttons to navigate</p>
+      <p style="font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:28px" data-i18n="how-tip-3">• There's no winning. There's only going deeper.</p>
       
       <p style="font-size:18px;font-style:italic;color:var(--cream);text-align:center;margin-top:48px;line-height:1.6" data-i18n="how-quote">There's no winning. There's only going deeper.</p>
     </div>
@@ -1243,10 +1276,10 @@ body.modern .sponsored-cta {
     <div style="max-width:600px;width:100%">
       <h1 style="font-size:28px;margin-bottom:32px;text-align:center" data-i18n="settings-title">Settings</h1>
       
-      <div style="font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:16px" data-i18n="settings-appearance">APPEARANCE</div>
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:16px" data-i18n="settings-appearance">APPEARANCE</div>
       
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid rgba(255,255,255,0.08)">
-        <div style="font-size:14px;color:var(--cream)" data-i18n="settings-dark-mode">Dark Mode</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)">
+        <div style="font-size:16px;color:var(--cream)" data-i18n="settings-dark-mode">Dark Mode</div>
         <div id="dark-mode-toggle" onclick="toggleDarkMode()" style="
           width:50px;
           height:28px;
@@ -1270,36 +1303,36 @@ body.modern .sponsored-cta {
         </div>
       </div>
       
-      <div style="font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="settings-theme">THEME</div>
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="settings-theme">THEME</div>
       
-      <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.08)">
+      <div style="display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)">
         <div id="theme-classic-btn" onclick="setTheme('classic')" style="
           flex:1;padding:14px 16px;background:var(--gold);border:2px solid var(--gold);border-radius:10px;
           cursor:pointer;text-align:center;transition:all 0.3s;
         ">
-          <div style="font-size:14px;font-weight:500;color:var(--bg)" data-i18n="settings-theme-classic">Classic</div>
-          <div style="font-size:11px;margin-top:4px;color:var(--bg);opacity:0.7" data-i18n="settings-theme-classic-desc">Elegant & minimal</div>
+          <div style="font-size:16px;font-weight:500;color:var(--bg)" data-i18n="settings-theme-classic">Classic</div>
+          <div style="font-size:14px;margin-top:4px;color:var(--bg)" data-i18n="settings-theme-classic-desc">Elegant & minimal</div>
         </div>
         <div id="theme-modern-btn" onclick="setTheme('modern')" style="
-          flex:1;padding:14px 16px;background:transparent;border:2px solid rgba(255,255,255,0.15);border-radius:10px;
+          flex:1;padding:14px 16px;background:transparent;border:2px solid var(--line);border-radius:10px;
           cursor:pointer;text-align:center;transition:all 0.3s;
         ">
-          <div style="font-size:14px;font-weight:500;color:var(--muted)" data-i18n="settings-theme-modern">Modern</div>
-          <div style="font-size:11px;margin-top:4px;color:var(--dim)" data-i18n="settings-theme-modern-desc">Clean & bold</div>
+          <div style="font-size:16px;font-weight:500;color:var(--muted)" data-i18n="settings-theme-modern">Modern</div>
+          <div style="font-size:14px;margin-top:4px;color:var(--dim)" data-i18n="settings-theme-modern-desc">Clean & bold</div>
         </div>
       </div>
       
-      <div style="font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="settings-language">LANGUAGE</div>
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="settings-language">LANGUAGE</div>
       
-      <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid rgba(255,255,255,0.08)">
-        <div style="font-size:14px;color:var(--cream)" data-i18n="settings-language-label">Language</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--line)">
+        <div style="font-size:16px;color:var(--cream)" data-i18n="settings-language-label">Language</div>
         <select id="language-select" onchange="changeLanguage(this.value)" style="
           background:var(--surface);
           color:var(--cream);
-          border:1px solid rgba(255,255,255,0.15);
+          border:1px solid var(--line);
           border-radius:8px;
           padding:10px 16px;
-          font-size:14px;
+          font-size:16px;
           font-family:'Josefin Sans',sans-serif;
           cursor:pointer;
           -webkit-appearance:none;
@@ -1311,28 +1344,28 @@ body.modern .sponsored-cta {
         </select>
       </div>
       
-      <div style="font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="settings-get-app">GET THE APP</div>
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="settings-get-app">GET THE APP</div>
 
       <a href="https://apps.apple.com/app/peelr/id6759850540" target="_blank" rel="noopener"
          onclick="gtag('event','ios_app_click',{source:'settings'})"
          style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0;
-                border-bottom:1px solid rgba(255,255,255,0.08);text-decoration:none;cursor:pointer">
+                border-bottom:1px solid var(--line);text-decoration:none;cursor:pointer">
         <div style="display:flex;align-items:center;gap:12px">
           <svg width="18" height="18" viewBox="0 0 384 512" fill="var(--gold)" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
-          <div style="font-size:14px;color:var(--cream)" data-i18n="settings-get-app-label">Peelr for iPhone</div>
+          <div style="font-size:16px;color:var(--cream)" data-i18n="settings-get-app-label">Peelr for iPhone</div>
         </div>
-        <div style="font-size:13px;color:var(--dim)">App Store ›</div>
+        <div style="font-size:15px;color:var(--dim)">App Store ›</div>
       </a>
 
       <div id="settings-subscription-wrap" style="display:none">
-        <div style="font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="settings-subscription">SUBSCRIPTION</div>
-        <div id="subscription-box" style="padding:4px 0 4px 0;border-bottom:1px solid rgba(255,255,255,0.08);padding-bottom:24px"></div>
+        <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="settings-subscription">SUBSCRIPTION</div>
+        <div id="subscription-box" style="padding:4px 0 4px 0;border-bottom:1px solid var(--line);padding-bottom:24px"></div>
       </div>
 
-      <div style="margin-top:40px;text-align:center;font-size:12px;color:var(--dim)">
+      <div style="margin-top:40px;text-align:center;font-size:14px;color:var(--dim)">
         <a onclick="showScreen('changelog')" style="color:var(--dim);text-decoration:none;cursor:pointer;transition:color 0.3s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--dim)'">Version 1.0.3 ›</a>
       </div>
-      <div style="margin-top:12px;text-align:center;font-size:12px">
+      <div style="margin-top:12px;text-align:center;font-size:14px">
         <a href="https://www.playpeelr.com/privacy.html" target="_blank" style="color:var(--dim);text-decoration:none;cursor:pointer;transition:color 0.3s" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--dim)'" data-i18n="settings-privacy-link">Privacy & Terms</a>
       </div>
     </div>
@@ -1364,32 +1397,32 @@ body.modern .sponsored-cta {
       </div>
 
       <!-- PRICING -->
-      <div style="font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:16px" data-i18n="privacy-free-heading">PRICING</div>
-      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:28px" data-i18n="privacy-free-text">Layer 1 is free across all 5 decks — about 100 questions, no account needed. Unlocking Layers 2 through 5 (400+ deeper questions plus new ones every month) costs <strong style="color:var(--cream)">$9.99 one-time lifetime</strong> or <strong style="color:var(--cream)">$1.99 per month</strong>, your choice. Payments are processed by Stripe on the web and Apple on iOS. No hidden charges, no upsells, no autorenewal surprises.</p>
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-bottom:16px" data-i18n="privacy-free-heading">PRICING</div>
+      <p style="font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:28px" data-i18n="privacy-free-text">Layer 1 is free across all 5 decks — about 100 questions, no account needed. Unlocking Layers 2 through 5 (400 deeper questions plus new ones every month) costs <strong style="color:var(--cream)">$9.99 one-time lifetime</strong> or <strong style="color:var(--cream)">$1.99 per month</strong>, your choice. Payments are processed by Stripe on the web and Apple on iOS. No hidden charges, no upsells, no autorenewal surprises.</p>
       
       <!-- ANONYMOUS ANALYTICS -->
-      <div style="font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="privacy-tracking-heading">ANONYMOUS ANALYTICS</div>
-      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:28px" data-i18n="privacy-tracking-text">We use Google Analytics to understand how people use Peelr — things like which decks are popular and how many people visit. This data is anonymous and aggregated. We don't collect your name, email, or any personal information. Your answers are never recorded, stored, or seen by anyone. Your conversations are yours.</p>
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="privacy-tracking-heading">ANONYMOUS ANALYTICS</div>
+      <p style="font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:28px" data-i18n="privacy-tracking-text">We use Google Analytics to understand how people use Peelr — things like which decks are popular and how many people visit. This data is anonymous and aggregated. Your answers are never recorded, stored, or seen by anyone. Your conversations are yours.</p>
       
       <!-- NO DATA COLLECTION -->
-      <div style="font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="privacy-data-heading">NO DATA COLLECTION</div>
-      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:28px" data-i18n="privacy-data-text">Peelr runs entirely in your browser. Nothing is sent to a server. Your language preference is saved locally on your device and never leaves it. If you clear your browser data, it's gone — because it was only ever yours.</p>
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="privacy-data-heading">WHAT WE SAVE</div>
+      <p style="font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:28px" data-i18n="privacy-data-text">You don't need an account to play, and your language preference stays on your device. If you buy on the web, Stripe processes the payment, and we save your checkout email and purchase details so your unlock keeps working. We never see your full card number.</p>
       
       <!-- HOW PEELR MAKES MONEY -->
-      <div style="font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="privacy-affiliate-heading">HOW PEELR MAKES MONEY</div>
-      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:28px" data-i18n="privacy-affiliate-text">Peelr Premium ($9.99 lifetime or $1.99/month) is the primary way Peelr supports itself. Sponsored cards shown to free users contain affiliate links — if you click one and buy something, we may earn a small commission at no extra cost to you. Premium users do not see sponsored cards. No ads, no data selling, no hidden monetization.</p>
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="privacy-affiliate-heading">HOW PEELR MAKES MONEY</div>
+      <p style="font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:28px" data-i18n="privacy-affiliate-text">Peelr Premium ($9.99 lifetime or $1.99/month) is the primary way Peelr supports itself. Sponsored cards shown to free users contain affiliate links — if you click one and buy something, we may earn a small commission at no extra cost to you. Premium users do not see sponsored cards. No ads, no data selling, no hidden monetization.</p>
       
       <!-- OPEN SOURCE -->
-      <div style="font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="privacy-transparent-heading">TRANSPARENCY</div>
-      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:28px" data-i18n="privacy-transparent-text">Peelr is a single HTML file. There's no hidden backend, no secret data pipeline, no third-party SDKs. What you see is what there is. You can inspect the source code yourself — it's all right there.</p>
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="privacy-transparent-heading">TRANSPARENCY</div>
+      <p style="font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:28px" data-i18n="privacy-transparent-text">Questions load from our database, payments go through Stripe or Apple, and Google Analytics counts visits. We don't sell your data.</p>
       
       <!-- TERMS -->
-      <div style="font-size:10px;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="privacy-terms-heading">TERMS OF USE</div>
-      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:28px" data-i18n="privacy-terms-text">Peelr is provided as-is for personal, non-commercial use. The questions are original and belong to Peelr. Don't copy the questions and pretend they're yours — that's not cool. Play the game, share the game, enjoy the game. That's all we ask.</p>
+      <div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);margin-top:32px;margin-bottom:16px" data-i18n="privacy-terms-heading">TERMS OF USE</div>
+      <p style="font-size:16px;color:var(--muted);line-height:1.8;margin-bottom:28px" data-i18n="privacy-terms-text">Peelr is provided as-is for personal, non-commercial use. The questions are original and belong to Peelr. Don't copy the questions and pretend they're yours — that's not cool. Play the game, share the game, enjoy the game. That's all we ask.</p>
       
       <p style="font-size:18px;font-style:italic;color:var(--cream);text-align:center;margin-top:48px;line-height:1.6" data-i18n="privacy-closing">Your conversations are sacred. We built Peelr to protect that.</p>
       
-      <p style="font-size:12px;color:var(--dim);text-align:center;margin-top:24px" data-i18n="privacy-updated">Last updated: February 2026</p>
+      <p style="font-size:14px;color:var(--dim);text-align:center;margin-top:24px" data-i18n="privacy-updated">Last updated: December 2026</p>
     </div>
   </div>
   
@@ -1417,14 +1450,14 @@ body.modern .sponsored-cta {
       <div style="margin-bottom:36px">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
           <div style="font-size:18px;font-weight:600;color:var(--cream)">V1.0.2</div>
-          <div style="font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--bg);background:var(--gold);padding:4px 10px;border-radius:100px" data-i18n="changelog-latest">LATEST</div>
+          <div style="font-size:13px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--bg);background:var(--gold);padding:4px 10px;border-radius:100px" data-i18n="changelog-latest">LATEST</div>
         </div>
         <div style="border-left:2px solid var(--gold);padding-left:20px;display:flex;flex-direction:column;gap:10px">
-          <p style="font-size:14px;color:var(--muted);line-height:1.6">Progressive Web App (PWA) — install Peelr to your home screen</p>
-          <p style="font-size:14px;color:var(--muted);line-height:1.6">Smart install banner with iOS & Android support</p>
-          <p style="font-size:14px;color:var(--muted);line-height:1.6">Offline support via service worker caching</p>
-          <p style="font-size:14px;color:var(--muted);line-height:1.6">Standalone app experience — no browser chrome</p>
-          <p style="font-size:14px;color:var(--muted);line-height:1.6">Bilingual install prompts (English / Español)</p>
+          <p style="font-size:16px;color:var(--muted);line-height:1.6">Progressive Web App (PWA) — install Peelr to your home screen</p>
+          <p style="font-size:16px;color:var(--muted);line-height:1.6">Smart install banner with iOS & Android support</p>
+          <p style="font-size:16px;color:var(--muted);line-height:1.6">Offline support via service worker caching</p>
+          <p style="font-size:16px;color:var(--muted);line-height:1.6">Standalone app experience — no browser chrome</p>
+          <p style="font-size:16px;color:var(--muted);line-height:1.6">Bilingual install prompts (English / Español)</p>
         </div>
       </div>
       
@@ -1434,11 +1467,11 @@ body.modern .sponsored-cta {
           <div style="font-size:18px;font-weight:600;color:var(--cream)">V1.0.1</div>
         </div>
         <div style="border-left:2px solid var(--dim);padding-left:20px;display:flex;flex-direction:column;gap:10px">
-          <p style="font-size:14px;color:var(--muted);line-height:1.6" data-i18n="changelog-101-1">Full Spanish translation — all 500 questions translated</p>
-          <p style="font-size:14px;color:var(--muted);line-height:1.6" data-i18n="changelog-101-2">Spanish UI translations across all pages</p>
-          <p style="font-size:14px;color:var(--muted);line-height:1.6" data-i18n="changelog-101-3">Language selector re-enabled in Settings</p>
-          <p style="font-size:14px;color:var(--muted);line-height:1.6" data-i18n="changelog-101-4">Fully bilingual experience (English / Español)</p>
-          <p style="font-size:14px;color:var(--muted);line-height:1.6" data-i18n="changelog-101-5">Version history page added</p>
+          <p style="font-size:16px;color:var(--muted);line-height:1.6" data-i18n="changelog-101-1">Full Spanish translation — all 500 questions translated</p>
+          <p style="font-size:16px;color:var(--muted);line-height:1.6" data-i18n="changelog-101-2">Spanish UI translations across all pages</p>
+          <p style="font-size:16px;color:var(--muted);line-height:1.6" data-i18n="changelog-101-3">Language selector re-enabled in Settings</p>
+          <p style="font-size:16px;color:var(--muted);line-height:1.6" data-i18n="changelog-101-4">Fully bilingual experience (English / Español)</p>
+          <p style="font-size:16px;color:var(--muted);line-height:1.6" data-i18n="changelog-101-5">Version history page added</p>
         </div>
       </div>
       
@@ -1448,16 +1481,16 @@ body.modern .sponsored-cta {
           <div style="font-size:18px;font-weight:600;color:var(--cream)">V1.0.0</div>
         </div>
         <div style="border-left:2px solid var(--dim);padding-left:20px;display:flex;flex-direction:column;gap:10px">
-          <p style="font-size:14px;color:var(--muted);line-height:1.6" data-i18n="changelog-100-1">Initial launch of Peelr</p>
-          <p style="font-size:14px;color:var(--muted);line-height:1.6" data-i18n="changelog-100-2">500 original questions across 5 categories and 5 layers</p>
-          <p style="font-size:14px;color:var(--muted);line-height:1.6" data-i18n="changelog-100-3">Dark mode / light mode toggle</p>
-          <p style="font-size:14px;color:var(--muted);line-height:1.6" data-i18n="changelog-100-4">Swipe navigation and card sharing</p>
-          <p style="font-size:14px;color:var(--muted);line-height:1.6" data-i18n="changelog-100-5">Deck and layer switcher during gameplay</p>
-          <p style="font-size:14px;color:var(--muted);line-height:1.6" data-i18n="changelog-100-6">Sponsored card placement system</p>
+          <p style="font-size:16px;color:var(--muted);line-height:1.6" data-i18n="changelog-100-1">Initial launch of Peelr</p>
+          <p style="font-size:16px;color:var(--muted);line-height:1.6" data-i18n="changelog-100-2">500 original questions across 5 categories and 5 layers</p>
+          <p style="font-size:16px;color:var(--muted);line-height:1.6" data-i18n="changelog-100-3">Dark mode / light mode toggle</p>
+          <p style="font-size:16px;color:var(--muted);line-height:1.6" data-i18n="changelog-100-4">Swipe navigation and card sharing</p>
+          <p style="font-size:16px;color:var(--muted);line-height:1.6" data-i18n="changelog-100-5">Deck and layer switcher during gameplay</p>
+          <p style="font-size:16px;color:var(--muted);line-height:1.6" data-i18n="changelog-100-6">Sponsored card placement system</p>
         </div>
       </div>
       
-      <p style="font-size:14px;font-style:italic;color:var(--dim);text-align:center;margin-top:32px;line-height:1.6" data-i18n="changelog-footer">New questions every month. New features when they're ready.</p>
+      <p style="font-size:16px;font-style:italic;color:var(--dim);text-align:center;margin-top:32px;line-height:1.6" data-i18n="changelog-footer">New questions every month. New features when they're ready.</p>
     </div>
   </div>
   
@@ -2733,7 +2766,7 @@ const TRANSLATIONS = {
     'layer-4-desc': 'Vulnerable and introspective',
     'layer-5-title': 'Soul Level',
     'layer-5-desc': 'Profound. Requires real honesty.',
-    'layer-free-note': 'Layer 1 is free. Unlock Layers 2–5 for $9.99 lifetime or $1.99/mo — new questions every month.',
+    'layer-free-note': 'Layer 1 is free. Unlock Layers 2–5 for $9.99 lifetime or $1.99/mo. New questions every month.',
 
     // Game screen
     'swipe-hint': '← swipe to continue →',
@@ -2832,19 +2865,19 @@ const TRANSLATIONS = {
     'privacy-title': 'Privacy & Terms',
     'privacy-tldr': 'Peelr is private by design. We use anonymous analytics to understand how people play, but we never track you personally, store your answers, or sell any data. Layer 1 is free to try; unlocking Layers 2–5 is a one-time $9.99 or $1.99/month.',
     'privacy-free-heading': 'PRICING',
-    'privacy-free-text': 'Layer 1 is free across all 5 decks — about 100 questions, no account needed. Unlocking Layers 2 through 5 (400+ deeper questions plus new ones every month) costs $9.99 one-time lifetime or $1.99 per month. Payments are processed by Stripe on the web and Apple on iOS. No hidden charges, no upsells, no autorenewal surprises.',
+    'privacy-free-text': 'Layer 1 is free across all 5 decks — about 100 questions, no account needed. Unlocking Layers 2 through 5 (400 deeper questions plus new ones every month) costs $9.99 one-time lifetime or $1.99 per month. Payments are processed by Stripe on the web and Apple on iOS. No hidden charges, no upsells, no autorenewal surprises.',
     'privacy-tracking-heading': 'ANONYMOUS ANALYTICS',
-    'privacy-tracking-text': 'We use Google Analytics to understand how people use Peelr — things like which decks are popular and how many people visit. This data is anonymous and aggregated. We don\'t collect your name, email, or any personal information. Your answers are never recorded, stored, or seen by anyone. Your conversations are yours.',
-    'privacy-data-heading': 'NO DATA COLLECTION',
-    'privacy-data-text': 'Peelr runs entirely in your browser. Nothing is sent to a server. Your language preference is saved locally on your device and never leaves it. If you clear your browser data, it\'s gone — because it was only ever yours.',
+    'privacy-tracking-text': 'We use Google Analytics to understand how people use Peelr — things like which decks are popular and how many people visit. This data is anonymous and aggregated. Your answers are never recorded, stored, or seen by anyone. Your conversations are yours.',
+    'privacy-data-heading': 'WHAT WE SAVE',
+    'privacy-data-text': 'You don\'t need an account to play, and your language preference stays on your device. If you buy on the web, Stripe processes the payment, and we save your checkout email and purchase details so your unlock keeps working. We never see your full card number.',
     'privacy-affiliate-heading': 'HOW PEELR MAKES MONEY',
     'privacy-affiliate-text': 'Peelr Premium ($9.99 lifetime or $1.99/month) is the primary way Peelr supports itself. Sponsored cards shown to free users contain affiliate links — if you click one and buy something, we may earn a small commission at no extra cost to you. Premium users do not see sponsored cards. No ads, no data selling, no hidden monetization.',
     'privacy-transparent-heading': 'TRANSPARENCY',
-    'privacy-transparent-text': 'Peelr is a single HTML file. There\'s no hidden backend, no secret data pipeline, no third-party SDKs. What you see is what there is. You can inspect the source code yourself — it\'s all right there.',
+    'privacy-transparent-text': 'Questions load from our database, payments go through Stripe or Apple, and Google Analytics counts visits. We don\'t sell your data.',
     'privacy-terms-heading': 'TERMS OF USE',
     'privacy-terms-text': 'Peelr is provided as-is for personal, non-commercial use. The questions are original and belong to Peelr. Don\'t copy the questions and pretend they\'re yours — that\'s not cool. Play the game, share the game, enjoy the game. That\'s all we ask.',
     'privacy-closing': 'Your conversations are sacred. We built Peelr to protect that.',
-    'privacy-updated': 'Last updated: February 2026'
+    'privacy-updated': 'Last updated: December 2026'
   },
   
   es: {
@@ -2985,17 +3018,17 @@ const TRANSLATIONS = {
     'privacy-free-heading': 'PRECIOS',
     'privacy-free-text': 'La Capa 1 es gratis en los 5 mazos — unas 100 preguntas, sin necesidad de cuenta. Desbloquear las Capas 2 a la 5 (más de 400 preguntas más profundas, además de nuevas preguntas cada mes) cuesta $9.99 una sola vez de por vida o $1.99 al mes, tú eliges. Los pagos los procesa Stripe en la web y Apple en iOS. Sin cargos ocultos, sin ventas adicionales, sin sorpresas de renovación automática.',
     'privacy-tracking-heading': 'ANALÍTICAS ANÓNIMAS',
-    'privacy-tracking-text': 'Usamos Google Analytics para entender cómo las personas usan Peelr — como qué mazos son populares y cuántas personas visitan. Estos datos son anónimos y agregados. No recopilamos tu nombre, correo, ni ninguna información personal. Tus respuestas nunca se graban, almacenan, ni son vistas por nadie. Tus conversaciones son tuyas.',
-    'privacy-data-heading': 'SIN RECOPILACIÓN DE DATOS',
-    'privacy-data-text': 'Peelr funciona completamente en tu navegador. Nada se envía a un servidor. Tu preferencia de idioma se guarda localmente en tu dispositivo y nunca lo abandona. Si borras los datos de tu navegador, desaparece — porque siempre fue solo tuyo.',
+    'privacy-tracking-text': 'Usamos Google Analytics para entender cómo las personas usan Peelr — como qué mazos son populares y cuántas personas visitan. Estos datos son anónimos y agregados. Tus respuestas nunca se graban, almacenan, ni son vistas por nadie. Tus conversaciones son tuyas.',
+    'privacy-data-heading': 'QUÉ GUARDAMOS',
+    'privacy-data-text': 'No necesitas una cuenta para jugar, y tu preferencia de idioma se queda en tu dispositivo. Si compras en la web, Stripe procesa el pago y nosotros guardamos el correo que usaste y los datos de la compra para que tu acceso siga funcionando. Nunca vemos el número completo de tu tarjeta.',
     'privacy-affiliate-heading': 'CÓMO PEELR GENERA INGRESOS',
     'privacy-affiliate-text': 'Peelr Premium ($9.99 de por vida o $1.99/mes) es la principal forma en que Peelr se sostiene. Las cartas patrocinadas que ven los usuarios gratis contienen enlaces de afiliados — si haces clic en uno y compras algo, podemos ganar una pequeña comisión sin costo adicional para ti. Los usuarios premium no ven cartas patrocinadas. Sin anuncios, sin venta de datos, sin monetización oculta.',
     'privacy-transparent-heading': 'TRANSPARENCIA',
-    'privacy-transparent-text': 'Peelr es un solo archivo HTML. No hay backend oculto, no hay pipeline de datos secreto, no hay SDKs de terceros. Lo que ves es lo que hay. Puedes inspeccionar el código fuente tú mismo — todo está ahí.',
+    'privacy-transparent-text': 'Las preguntas se cargan desde nuestra base de datos, los pagos pasan por Stripe o Apple, y Google Analytics cuenta las visitas. No vendemos tus datos.',
     'privacy-terms-heading': 'TÉRMINOS DE USO',
     'privacy-terms-text': 'Peelr se proporciona tal cual para uso personal y no comercial. Las preguntas son originales y pertenecen a Peelr. No copies las preguntas y finjas que son tuyas — eso no está bien. Juega el juego, comparte el juego, disfruta el juego. Es todo lo que pedimos.',
     'privacy-closing': 'Tus conversaciones son sagradas. Construimos Peelr para proteger eso.',
-    'privacy-updated': 'Última actualización: Febrero 2026'
+    'privacy-updated': 'Última actualización: Diciembre 2026'
   }
 };
 
@@ -3322,7 +3355,7 @@ function getRandomSponsor() {
 function showCard(index) {
   const container = document.getElementById('card-container');
   const card = allCards[index];
-  const accentColor = DECK_COLORS[currentDeck];
+  const accentColor = `var(--${currentDeck})`;
   
   if (card.type === 'sponsored') {
     container.innerHTML = `
@@ -3507,7 +3540,7 @@ function showCompletionCard() {
       <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 0;text-align:center">
         <div style="font-size:32px;margin-bottom:16px">🎉</div>
         <div style="font-size:24px;font-weight:400;color:var(--cream);margin-bottom:12px">${t('completion-title')}</div>
-        <div style="font-size:13px;color:var(--gold);margin-bottom:24px;font-weight:400">
+        <div style="font-size:15px;color:var(--gold);margin-bottom:24px;font-weight:400">
           ${deckNames[currentDeck]} · ${layerLabel} ${currentLayer} · ${totalQuestions} ${questionsLabel}
         </div>
         <div style="font-size:16px;font-style:italic;color:var(--muted);line-height:1.6;margin-bottom:32px">
@@ -3520,7 +3553,7 @@ function showCompletionCard() {
             border-radius:100px;
             background:transparent;
             color:var(--gold);
-            font-size:13px;
+            font-size:15px;
             font-weight:500;
             letter-spacing:0.05em;
             text-transform:uppercase;
@@ -3534,7 +3567,7 @@ function showCompletionCard() {
             border-radius:100px;
             background:transparent;
             color:var(--muted);
-            font-size:13px;
+            font-size:15px;
             font-weight:500;
             letter-spacing:0.05em;
             text-transform:uppercase;
@@ -3772,7 +3805,7 @@ function showSwitcher() {
   overlay.innerHTML = `
     <div style="
       background: var(--surface);
-      border: 1px solid rgba(255,255,255,0.15);
+      border: 1px solid var(--line);
       border-radius: 20px;
       padding: 32px 24px 24px;
       max-width: 380px;
@@ -3788,10 +3821,10 @@ function showSwitcher() {
       
       <div style="margin-bottom: 24px;">
         <label style="
-          font-size: 10px;
+          font-size: 13px;
           color: var(--gold);
           text-transform: uppercase;
-          letter-spacing: 0.2em;
+          letter-spacing: 0.12em;
           display: block;
           margin-bottom: 12px;
           font-weight: 600;
@@ -3801,11 +3834,11 @@ function showSwitcher() {
             <button class="deck-btn" data-deck="${d}" style="
               padding: 14px 16px;
               background: ${d === tempDeck ? 'var(--gold)' : 'transparent'};
-              border: 1px solid rgba(255,255,255,0.15);
+              border: 1px solid var(--line);
               border-radius: 10px;
               color: ${d === tempDeck ? 'var(--bg)' : 'var(--muted)'};
               cursor: pointer;
-              font-size: 14px;
+              font-size: 16px;
               font-family: 'Josefin Sans', sans-serif;
               font-weight: ${d === tempDeck ? '500' : '400'};
               transition: all 0.2s;
@@ -3816,10 +3849,10 @@ function showSwitcher() {
       
       <div style="margin-bottom: 28px;">
         <label style="
-          font-size: 10px;
+          font-size: 13px;
           color: var(--gold);
           text-transform: uppercase;
-          letter-spacing: 0.2em;
+          letter-spacing: 0.12em;
           display: block;
           margin-bottom: 12px;
           font-weight: 600;
@@ -3830,7 +3863,7 @@ function showSwitcher() {
               flex: 1;
               padding: 14px 16px;
               background: ${l === tempLayer ? 'var(--gold)' : 'transparent'};
-              border: 1px solid rgba(255,255,255,0.15);
+              border: 1px solid var(--line);
               border-radius: 10px;
               color: ${l === tempLayer ? 'var(--bg)' : 'var(--muted)'};
               cursor: pointer;
@@ -3851,7 +3884,7 @@ function showSwitcher() {
         border-radius: 100px;
         color: var(--gold);
         cursor: pointer;
-        font-size: 13px;
+        font-size: 15px;
         font-weight: 500;
         font-family: 'Josefin Sans', sans-serif;
         letter-spacing: 0.1em;
@@ -3932,7 +3965,7 @@ function setTheme(theme) {
     modernBtn.querySelector('div').style.color = 'var(--bg)';
     modernBtn.querySelectorAll('div')[1].style.color = 'var(--bg)';
     classicBtn.style.background = 'transparent';
-    classicBtn.style.borderColor = 'rgba(255,255,255,0.15)';
+    classicBtn.style.borderColor = 'var(--line)';
     classicBtn.querySelector('div').style.color = 'var(--muted)';
     classicBtn.querySelectorAll('div')[1].style.color = 'var(--dim)';
   } else {
@@ -3947,7 +3980,7 @@ function setTheme(theme) {
     classicBtn.querySelector('div').style.color = 'var(--bg)';
     classicBtn.querySelectorAll('div')[1].style.color = 'var(--bg)';
     modernBtn.style.background = 'transparent';
-    modernBtn.style.borderColor = 'rgba(255,255,255,0.15)';
+    modernBtn.style.borderColor = 'var(--line)';
     modernBtn.querySelector('div').style.color = 'var(--muted)';
     modernBtn.querySelectorAll('div')[1].style.color = 'var(--dim)';
   }
@@ -4051,31 +4084,31 @@ function updateDynamicTranslations() {
   z-index:20000;align-items:center;justify-content:center;padding:24px;
 ">
   <div style="
-    background:var(--surface);border:1px solid rgba(255,255,255,0.15);border-radius:20px;
-    padding:32px 24px;max-width:400px;width:100%;text-align:center;
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:28px 24px;max-width:400px;width:100%;text-align:center;max-height:100%;overflow-y:auto;
   ">
     <h3 style="font-size:22px;font-weight:600;color:var(--cream);margin-bottom:8px;letter-spacing:0.02em">Unlock Peelr</h3>
-    <p style="font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:20px">
-      Layer 1 is free. Unlock Layers 2–5 across all 5 decks. 400+ questions, new ones every month.
+    <p style="font-size:16px;color:var(--muted);line-height:1.6;margin-bottom:20px">
+      Layer 1 is free. Unlock Layers 2–5 across all 5 decks. 400 more questions, new ones every month.
     </p>
 
     <div style="text-align:left;margin-bottom:20px;padding:16px;background:var(--bg);border-radius:12px">
-      <div style="font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Included</div>
+      <div style="font-size:14px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:12px">Included</div>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
         <span style="color:var(--gold);font-size:16px">✓</span>
-        <span style="font-size:14px;color:var(--cream)">All 5 decks, all 5 layers</span>
+        <span style="font-size:16px;color:var(--cream)">All 5 decks, all 5 layers</span>
       </div>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
         <span style="color:var(--gold);font-size:16px">✓</span>
-        <span style="font-size:14px;color:var(--cream)">New questions every month</span>
+        <span style="font-size:16px;color:var(--cream)">New questions every month</span>
       </div>
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
         <span style="color:var(--gold);font-size:16px">✓</span>
-        <span style="font-size:14px;color:var(--cream)">No sponsored cards</span>
+        <span style="font-size:16px;color:var(--cream)">No sponsored cards</span>
       </div>
       <div style="display:flex;align-items:center;gap:10px">
         <span style="color:var(--gold);font-size:16px">✓</span>
-        <span style="font-size:14px;color:var(--cream)">English &amp; Spanish included</span>
+        <span style="font-size:16px;color:var(--cream)">English &amp; Spanish included</span>
       </div>
     </div>
 
@@ -4083,12 +4116,12 @@ function updateDynamicTranslations() {
     <a id="unlock-lifetime-btn" href="https://buy.stripe.com/6oU4gsgwK5Up1C73vy3ZK0m" onclick="gtag('event','unlock_lifetime_click',{deck:currentDeck,layer:currentLayer})" style="
       display:flex;align-items:center;justify-content:space-between;gap:10px;
       width:100%;padding:16px 20px;background:var(--gold);border:none;border-radius:12px;
-      color:#0B0A0A;font-size:15px;font-weight:600;text-decoration:none;
+      color:var(--bg);font-size:16px;font-weight:600;text-decoration:none;
       font-family:inherit;cursor:pointer;margin-bottom:12px;box-sizing:border-box;
     ">
-      <span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.2">
+      <span style="display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.3">
         <span>Unlock Lifetime</span>
-        <span style="font-size:11px;font-weight:500;opacity:0.7">One-time payment, yours forever</span>
+        <span style="font-size:14px;font-weight:500">Pay once, yours forever</span>
       </span>
       <span style="font-size:18px;font-weight:700">$9.99</span>
     </a>
@@ -4097,12 +4130,12 @@ function updateDynamicTranslations() {
     <a id="unlock-monthly-btn" href="https://buy.stripe.com/cNi4gs2FU6YtfsX4zC3ZK0l" onclick="gtag('event','unlock_monthly_click',{deck:currentDeck,layer:currentLayer})" style="
       display:flex;align-items:center;justify-content:space-between;gap:10px;
       width:100%;padding:14px 20px;background:transparent;border:1px solid rgba(212,175,119,0.4);border-radius:12px;
-      color:var(--cream);font-size:14px;font-weight:500;text-decoration:none;
+      color:var(--cream);font-size:16px;font-weight:500;text-decoration:none;
       font-family:inherit;cursor:pointer;margin-bottom:16px;box-sizing:border-box;
     ">
-      <span style="display:flex;flex-direction:column;align-items:flex-start;line-height:1.2">
+      <span style="display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.3">
         <span>Subscribe Monthly</span>
-        <span style="font-size:11px;font-weight:400;color:var(--muted)">Cancel anytime</span>
+        <span style="font-size:14px;font-weight:400;color:var(--muted)">Cancel anytime</span>
       </span>
       <span style="font-size:16px;font-weight:600;color:var(--gold)">$1.99/mo</span>
     </a>
@@ -4111,28 +4144,28 @@ function updateDynamicTranslations() {
     <a href="https://apps.apple.com/app/peelr/id6759850540" target="_blank" rel="noopener"
        onclick="gtag('event','ios_app_click',{source:'unlock_modal'})"
        style="display:inline-flex;align-items:center;justify-content:center;gap:7px;
-              color:var(--muted);font-size:13px;text-decoration:none;margin-bottom:16px;transition:color 0.3s"
+              color:var(--muted);font-size:15px;text-decoration:none;margin-bottom:16px;transition:color 0.3s"
        onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='var(--muted)'">
       <svg width="13" height="13" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
       <span data-i18n="unlock-ios">Prefer the app? Get Peelr on the App Store</span>
     </a>
 
-    <div style="border-top:1px solid rgba(255,255,255,0.08);margin-top:8px;padding-top:16px">
+    <div style="border-top:1px solid var(--line);margin-top:8px;padding-top:16px">
       <div style="display:flex;gap:8px">
         <input id="code-input" type="text" placeholder="Have an unlock code?" style="
-          flex:1;padding:12px 16px;background:var(--bg);border:1px solid rgba(255,255,255,0.15);
-          border-radius:10px;color:var(--cream);font-size:14px;font-family:inherit;outline:none;
+          flex:1;min-width:0;padding:12px 16px;background:var(--bg);border:1px solid var(--line);
+          border-radius:10px;color:var(--cream);font-size:16px;font-family:inherit;outline:none;
         ">
         <button onclick="redeemCode()" style="
-          padding:12px 20px;background:transparent;border:1px solid rgba(255,255,255,0.15);border-radius:10px;
-          color:var(--cream);font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;
+          padding:12px 20px;background:transparent;border:1px solid var(--line);border-radius:10px;
+          color:var(--cream);font-size:16px;font-weight:500;cursor:pointer;font-family:inherit;
         ">Apply</button>
       </div>
-      <p id="code-error" style="font-size:12px;color:#FF453A;margin-top:8px;display:none"></p>
+      <p id="code-error" style="font-size:14px;color:#FF453A;margin-top:8px;display:none"></p>
     </div>
 
     <button onclick="closeUnlockModal()" style="
-      margin-top:20px;background:none;border:none;color:var(--dim);font-size:13px;
+      margin-top:20px;background:none;border:none;color:var(--dim);font-size:15px;
       cursor:pointer;font-family:inherit;padding:8px;
     ">Maybe later</button>
   </div>
@@ -4299,7 +4332,7 @@ async function handleStripeRedirect() {
 
 function showPurchaseSuccess(tier) {
   const toast = document.createElement('div');
-  toast.style.cssText = 'position:fixed;top:24px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;padding:16px 24px;border-radius:12px;font-weight:600;z-index:30000;box-shadow:0 8px 24px rgba(0,0,0,0.4);font-family:inherit;font-size:14px';
+  toast.style.cssText = 'position:fixed;top:24px;left:50%;transform:translateX(-50%);background:var(--gold);color:#000;padding:16px 24px;border-radius:12px;font-weight:600;z-index:30000;box-shadow:0 8px 24px rgba(0,0,0,0.4);font-family:inherit;font-size:16px';
   toast.textContent = tier === 'lifetime' ? 'Peelr unlocked forever. Enjoy.' : 'Peelr Premium active. New questions monthly.';
   document.body.appendChild(toast);
   setTimeout(() => toast.remove(), 4000);
@@ -4346,16 +4379,16 @@ function renderSubscriptionSettings() {
   const tier = getTier();
   if (tier === 'monthly') {
     wrap.style.display = 'block';
-    let html = '<div style="font-size:14px;color:var(--cream);margin-bottom:14px">' + subT('monthly') + '</div>';
-    html += '<button id="manage-sub-btn" onclick="manageSubscription()" style="width:100%;padding:14px;background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:10px;font-size:14px;font-weight:500;font-family:inherit;cursor:pointer">' + subT('manage') + '</button>';
+    let html = '<div style="font-size:16px;color:var(--cream);margin-bottom:14px">' + subT('monthly') + '</div>';
+    html += '<button id="manage-sub-btn" onclick="manageSubscription()" style="width:100%;padding:14px;background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:10px;font-size:16px;font-weight:500;font-family:inherit;cursor:pointer">' + subT('manage') + '</button>';
     if (BILLING_PORTAL_LOGIN_URL) {
-      html += '<div style="margin-top:14px;text-align:center;font-size:12px"><a href="' + BILLING_PORTAL_LOGIN_URL + '" target="_blank" rel="noopener" style="color:var(--dim);text-decoration:none">' + subT('otherDevice') + '</a></div>';
+      html += '<div style="margin-top:14px;text-align:center;font-size:14px"><a href="' + BILLING_PORTAL_LOGIN_URL + '" target="_blank" rel="noopener" style="color:var(--dim);text-decoration:none">' + subT('otherDevice') + '</a></div>';
     }
     box.innerHTML = html;
   } else if (tier === 'lifetime' || tier === 'master') {
     wrap.style.display = 'block';
-    box.innerHTML = '<div style="font-size:14px;color:var(--cream)">' + subT('lifetime') + '</div>' +
-      '<div style="font-size:12px;color:var(--dim);margin-top:6px">' + subT('lifetimeNote') + '</div>';
+    box.innerHTML = '<div style="font-size:16px;color:var(--cream)">' + subT('lifetime') + '</div>' +
+      '<div style="font-size:14px;color:var(--dim);margin-top:6px">' + subT('lifetimeNote') + '</div>';
   } else {
     wrap.style.display = 'none';
   }
@@ -4422,7 +4455,7 @@ async function revalidateSubscription() {
       renderSubscriptionSettings();
       gtag('event', 'subscription_expired_relock');
       const toast = document.createElement('div');
-      toast.style.cssText = 'position:fixed;top:24px;left:50%;transform:translateX(-50%);background:var(--surface);color:var(--cream);padding:16px 24px;border-radius:12px;font-weight:500;z-index:30000;box-shadow:0 8px 24px rgba(0,0,0,0.4);font-family:inherit;font-size:14px;border:1px solid var(--gold)';
+      toast.style.cssText = 'position:fixed;top:24px;left:50%;transform:translateX(-50%);background:var(--surface);color:var(--cream);padding:16px 24px;border-radius:12px;font-weight:500;z-index:30000;box-shadow:0 8px 24px rgba(0,0,0,0.4);font-family:inherit;font-size:16px;border:1px solid var(--gold)';
       toast.textContent = subT('ended');
       document.body.appendChild(toast);
       setTimeout(() => toast.remove(), 5000);
@@ -4444,12 +4477,12 @@ revalidateSubscription();
   z-index:30000;align-items:center;justify-content:center;padding:24px;
 ">
   <div style="
-    background:var(--surface);border:1px solid rgba(255,255,255,0.15);border-radius:20px;
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
     padding:32px 24px;max-width:380px;width:100%;text-align:center;
   ">
     <div style="font-size:48px;margin-bottom:12px">🎉</div>
     <h3 style="font-size:22px;font-weight:600;color:var(--cream);margin-bottom:8px">You're In</h3>
-    <p style="font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:24px">
+    <p style="font-size:16px;color:var(--muted);line-height:1.6;margin-bottom:24px">
       Layers 4 and 5 are unlocked. Save this code to unlock on other devices.
     </p>
     
@@ -4462,18 +4495,18 @@ revalidateSubscription();
     
     <button id="copy-code-btn" onclick="copyCode()" style="
       width:100%;padding:16px;background:var(--gold);border:none;border-radius:12px;
-      color:#fff;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;
+      color:#fff;font-size:16px;font-weight:600;cursor:pointer;font-family:inherit;
       margin-bottom:12px;transition:all 0.2s;
     ">Copy Code</button>
     
-    <p id="copy-confirm" style="font-size:13px;color:var(--gold);display:none;margin-bottom:12px">Copied to clipboard ✓</p>
+    <p id="copy-confirm" style="font-size:15px;color:var(--gold);display:none;margin-bottom:12px">Copied to clipboard ✓</p>
     
-    <p style="font-size:12px;color:var(--dim);line-height:1.5;margin-bottom:20px">
+    <p style="font-size:14px;color:var(--dim);line-height:1.5;margin-bottom:20px">
       Screenshot this or copy it now. You'll need this code if you play on another device.
     </p>
     
     <button id="code-done-btn" onclick="closeCodeModal()" style="
-      background:none;border:none;color:var(--dim);font-size:14px;
+      background:none;border:none;color:var(--dim);font-size:16px;
       cursor:pointer;font-family:inherit;padding:8px;opacity:0.5;pointer-events:none;
     ">I saved my code</button>
   </div>
@@ -4537,5 +4570,41 @@ function closeCodeModal() {
 }
 </script>
 
+<script>
+// Keyboard and screen reader support for the tappable rows, icons and links.
+(function () {
+  var names = { 'back-arrow': 'Back', 'menu-icon': 'Switch deck or layer', 'share-icon': 'Share this question' };
+  function fit(root) {
+    root.querySelectorAll('[onclick]').forEach(function (el) {
+      if (el.matches('button, a[href], select, input') || el.hasAttribute('role')) return;
+      el.setAttribute('role', el.id === 'dark-mode-toggle' ? 'switch' : 'button');
+      el.tabIndex = 0;
+      Object.keys(names).forEach(function (c) { if (el.classList.contains(c)) el.setAttribute('aria-label', names[c]); });
+    });
+  }
+  function sync() {
+    var t = document.getElementById('dark-mode-toggle'), b = document.body.classList;
+    t.setAttribute('aria-label', 'Dark mode');
+    t.setAttribute('aria-checked', String(b.contains('modern') === b.contains('light-mode')));
+  }
+  fit(document); sync();
+  document.querySelectorAll('.content-area').forEach(function (el) { el.tabIndex = 0; });
+  document.getElementById('prev-btn').setAttribute('aria-label', 'Previous card');
+  document.getElementById('next-btn').setAttribute('aria-label', 'Next card');
+  document.getElementById('language-select').setAttribute('aria-label', 'Language');
+  document.getElementById('code-input').setAttribute('aria-label', 'Unlock code');
+  var cards = document.getElementById('card-container');
+  cards.setAttribute('aria-live', 'polite');
+  new MutationObserver(function () { fit(cards); }).observe(cards, { childList: true });
+  new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  var modal = document.getElementById('unlock-modal');
+  modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true'); modal.setAttribute('aria-label', 'Unlock Peelr');
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { closeUnlockModal(); closeSwitcher(); return; }
+    var el = e.target;
+    if ((e.key === 'Enter' || e.key === ' ') && el.matches && el.matches('[onclick][role]')) { e.preventDefault(); el.click(); }
+  });
+})();
+</script>
 </body>
 </html>
