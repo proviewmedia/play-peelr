@@ -1,7 +1,10 @@
-const CACHE_NAME = 'peelr-v1.3.2';
+const CACHE_NAME = 'peelr-v1.4.0';
 const ASSETS = [
   '/',
   '/index.html',
+  '/site.css',
+  '/assets/nav.js',
+  '/assets/home.js',
   '/manifest.json',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
