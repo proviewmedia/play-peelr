@@ -1,144 +1,76 @@
-# Peelr
+# Peelr website
 
 **Peel back the person in front of you.**
 
-A conversation card game designed to help you go deeper with friends, family, coworkers, lovers, and strangers.
+The website and web version of Peelr, the conversation card game, live at
+[www.playpeelr.com](https://www.playpeelr.com). There is also an iOS app
+([App Store](https://apps.apple.com/app/peelr/id6759850540)), built from a separate codebase.
 
-## 🎮 Live Demo
+## What's here
 
-Visit [playpeelr.com](https://playpeelr.com) to play now.
+| Path | What it is |
+| --- | --- |
+| `index.html` | Home page (marketing, FAQ, pricing) with `site.css`, `assets/nav.js`, `assets/home.js` |
+| `play.html` | The web game (served at `/play`): decks, layers, unlock modal, sharing, Spanish |
+| `support.html`, `privacy.html` | Support and privacy pages |
+| `404.html` | Shown by GitHub Pages for any address that doesn't exist |
+| `carousel-*.html` | Social media carousel layouts (noindex, not linked from the site) |
+| `manifest.json`, `sw.js`, `icons/` | Installable web app settings and the offline cache |
+| `robots.txt`, `sitemap.xml`, `og-image.*` | Search and link preview files |
+| `<month>-2026/`, `*.sql` | Monthly question sets as SQL, kept for reference |
+| `supabase/` | The `verify-purchase` Edge Function and the `unlock_codes` table SQL |
+| `scripts/check-site.mjs` | The site check that CI runs |
 
-## ✨ Features
+`css/`, `js/`, `DEPLOYMENT.md`, `FILE_OVERVIEW.md` and `QUICKSTART.md` are from the first
+version of the site and are no longer used by any page.
 
-- **5 Decks**: Friends, Family, Coworkers, Lovers, Strangers
-- **5 Layers**: From surface-level to soul-level questions
-- **500 Questions**: 20 questions per deck/layer combination
-- **Swipe & Navigate**: Touch-friendly swipe gestures + arrow navigation
-- **Share Cards**: Generate shareable images of questions
-- **Dark/Light Mode**: Toggle between themes
-- **Bilingual**: Full English/Spanish support
-- **Mobile-First**: Responsive design optimized for all devices
-- **No Tracking**: Privacy-focused, no data collection
+## How it works
 
-## 🚀 Quick Start
+- **Questions** come from the `questions` table in the Supabase project
+  `ulceqexaniglqqriwdpt`. Pages read rows where `active = true` with the public anon key
+  (read only, protected by row level security). A new set of 500 goes live each month.
+- **Unlocking** layers 2 to 5 on the web goes through Stripe Payment Links. After payment,
+  Stripe sends the player back to `/play?session_id=...`, the `verify-purchase` Edge
+  Function confirms it with Stripe, and the browser remembers the unlock.
+- **Analytics**: Google Analytics 4 (`G-YTBV7M6D75`) on the home page and the game. The
+  privacy page describes what is collected.
+- **Language**: English and Spanish, switched in the game's settings and saved on the device.
 
-### Option 1: GitHub Pages (Recommended)
+## Running it locally
 
-1. Fork this repository
-2. Go to Settings → Pages
-3. Set Source to "main" branch, root directory
-4. Your site will be live at `https://yourusername.github.io/peelr`
+No build step. From this folder:
 
-### Option 2: Local Development
-
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/peelr.git
-cd peelr
-
-# Open in browser
-open index.html
-# or
+```
 python3 -m http.server 8000
-# then visit http://localhost:8000
 ```
 
-## 📁 Project Structure
+Then open http://localhost:8000 (use `/play.html` for the game, since the clean `/play`
+address only works on GitHub Pages).
 
-```
-peelr/
-├── index.html          # Main HTML file
-├── css/
-│   └── styles.css      # All styles
-├── js/
-│   ├── app.js          # Core application logic
-│   └── questions.js    # Question database (500 questions)
-└── README.md           # This file
-```
+## Checks
 
-## 🎨 Customization
+`node scripts/check-site.mjs` (Node 18 or newer, no install) checks every page for broken
+local links and images, missing titles, descriptions, `lang` and image alt text, invalid
+JSON-LD, and files named in `sitemap.xml`, `manifest.json` and `sw.js` that don't exist.
+GitHub Actions runs it on every pull request and push to main.
 
-### Adding Questions
+## Deploying
 
-Edit `js/questions.js` to add your own questions:
+The site is served by GitHub Pages from `main` (custom domain in `CNAME`). Merging to
+`main` publishes it within a minute or two. To undo a bad change, revert the commit on
+`main` (`git revert <commit>`) and push; Pages republishes the previous version.
 
-```javascript
-const QUESTIONS = {
-  friends: {
-    1: [
-      "Your question here",
-      "Another question",
-      // Add 20 questions per layer
-    ]
-  }
-};
-```
+When you change a file listed in `sw.js`, bump `CACHE_NAME` there so returning visitors
+get the new version.
 
-### Changing Colors
+## Other jobs
 
-Edit `css/styles.css` to customize the color palette:
+- `.github/workflows/keep-supabase-alive.yml` pings Supabase every 3 days so the free
+  project doesn't pause. It needs the `SUPABASE_ANON_KEY` repository secret.
+- Dependabot keeps the GitHub Actions versions current.
 
-```css
-:root {
-  --bg: #0B0A0A;           /* Background */
-  --gold: #D4AF77;         /* Accent color */
-  --cream: #F5F1EA;        /* Text color */
-  --friends: #D4AF77;      /* Friends deck */
-  --family: #9DBF9D;       /* Family deck */
-  --coworkers: #8AADCF;    /* Coworkers deck */
-  --lovers: #D18B9B;       /* Lovers deck */
-  --strangers: #C5B0D5;    /* Strangers deck */
-}
-```
+## Contact
 
-### Adding Languages
-
-1. Add translations to the `TRANSLATIONS` object in `js/app.js`
-2. Add the language option to Settings dropdown
-3. All UI elements with `data-i18n` attributes will auto-translate
-
-## 🛠️ Technical Details
-
-- **No Build Process**: Pure HTML, CSS, and vanilla JavaScript
-- **No Dependencies**: No frameworks or libraries required
-- **Offline Ready**: Works without internet connection
-- **LocalStorage**: Saves language preference locally
-- **Canvas API**: Generates shareable card images
-- **Touch Events**: Native swipe gesture support
-
-## 📱 Browser Support
-
-- ✅ Chrome/Edge 90+
-- ✅ Firefox 88+
-- ✅ Safari 14+
-- ✅ Mobile Safari (iOS 14+)
-- ✅ Chrome Mobile (Android 10+)
-
-## 🤝 Contributing
-
-This is a personal project, but suggestions are welcome! Feel free to:
-
-- Open an issue for bugs or feature requests
-- Submit a pull request with improvements
-- Share your experience using Peelr
-
-## 📄 License
-
-This project is open source and available for personal use. Please credit Peelr if you use or adapt this code.
-
-## 💬 Contact
-
-- Website: [playpeelr.com](https://playpeelr.com)
-- Instagram: [@playpeelr](https://instagram.com/playpeelr)
-- TikTok: [@playpeelr](https://tiktok.com/@playpeelr)
-- X: [@playpeelr](https://x.com/playpeelr)
-
-## 🎉 Acknowledgments
-
-Built with care for deeper conversations.
-
-Questions updated monthly. New decks and features coming soon.
-
----
-
-**Peel back the person in front of you.** ✦
+[Instagram](https://instagram.com/playpeelr) ·
+[TikTok](https://tiktok.com/@playpeelr) ·
+[X](https://x.com/playpeelr)
