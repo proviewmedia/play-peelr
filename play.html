@@ -3105,29 +3105,62 @@ const CACHE_KEY = 'peelr-questions-cache';
 const CACHE_EXPIRY_KEY = 'peelr-questions-expiry';
 const CACHE_DURATION = 60 * 60 * 1000; // 1 hour
 
+// Layer 1 is read straight from the questions table with the public key.
+// Layers 2 to 5 come from the premium-questions Edge Function, which only
+// answers for a proof of purchase it can check (a Stripe checkout session or
+// an unlock code). Once the table's public policy is limited to layer 1, the
+// paid questions can't be read without paying.
+const PREMIUM_QUESTIONS_URL = SUPABASE_Q_URL + '/functions/v1/premium-questions';
+
+function storedUnlockProof() {
+  try {
+    if (localStorage.getItem('peelr-unlocked') !== 'true') return null;
+    return localStorage.getItem('peelr-code');
+  } catch (e) { return null; }
+}
+
+async function fetchPremiumQuestions(proof) {
+  const res = await fetch(PREMIUM_QUESTIONS_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'apikey': SUPABASE_Q_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_Q_KEY
+    },
+    body: JSON.stringify({ proof: proof })
+  });
+  if (!res.ok) throw new Error('Premium fetch failed (' + res.status + ')');
+  const body = await res.json();
+  return Array.isArray(body.questions) ? body.questions : [];
+}
+
 async function fetchQuestionsFromSupabase() {
   try {
     // Clear old cache on new version
     const cacheVersion = localStorage.getItem('peelr-cache-version');
-    if (cacheVersion !== '2026-12') {
+    if (cacheVersion !== '2026-12b') {
       localStorage.removeItem(CACHE_KEY);
       localStorage.removeItem(CACHE_EXPIRY_KEY);
-      localStorage.setItem('peelr-cache-version', '2026-12');
+      localStorage.setItem('peelr-cache-version', '2026-12b');
     }
 
+    const proof = storedUnlockProof();
     const cached = localStorage.getItem(CACHE_KEY);
     const expiry = localStorage.getItem(CACHE_EXPIRY_KEY);
 
     if (cached && expiry && Date.now() < parseInt(expiry)) {
-      const data = JSON.parse(cached);
-      applyFetchedQuestions(data);
-      console.log('Peelr: Loaded questions from cache');
-      return;
+      const parsed = JSON.parse(cached);
+      // A cache saved before unlocking has no paid layers; fetch again.
+      if (!proof || parsed.premium) {
+        applyFetchedQuestions(parsed.rows || []);
+        console.log('Peelr: Loaded questions from cache');
+        return;
+      }
     }
-    
-    // Fetch from Supabase
+
+    // Fetch the free layer from Supabase
     const res = await fetch(
-      SUPABASE_Q_URL + '/rest/v1/questions?active=eq.true&select=deck,layer,text_en,text_es&order=deck,layer',
+      SUPABASE_Q_URL + '/rest/v1/questions?active=eq.true&layer=eq.1&select=deck,layer,text_en,text_es&order=deck,layer',
       {
         headers: {
           'apikey': SUPABASE_Q_KEY,
@@ -3135,18 +3168,28 @@ async function fetchQuestionsFromSupabase() {
         }
       }
     );
-    
+
     if (!res.ok) throw new Error('Fetch failed');
-    
-    const data = await res.json();
-    
-    if (data && data.length > 0) {
-      // Cache the response
-      localStorage.setItem(CACHE_KEY, JSON.stringify(data));
+
+    let rows = await res.json();
+    let premium = false;
+
+    if (proof) {
+      try {
+        rows = rows.concat(await fetchPremiumQuestions(proof));
+        premium = true;
+      } catch (err) {
+        // Keep the free layer; the built in questions cover the rest.
+        console.log('Peelr: Paid layers unavailable (' + err.message + ')');
+      }
+    }
+
+    if (rows && rows.length > 0) {
+      localStorage.setItem(CACHE_KEY, JSON.stringify({ premium: premium, rows: rows }));
       localStorage.setItem(CACHE_EXPIRY_KEY, String(Date.now() + CACHE_DURATION));
-      
-      applyFetchedQuestions(data);
-      console.log('Peelr: Loaded ' + data.length + ' questions from Supabase');
+
+      applyFetchedQuestions(rows);
+      console.log('Peelr: Loaded ' + rows.length + ' questions from Supabase');
     }
   } catch(e) {
     console.log('Peelr: Using offline questions (' + e.message + ')');
@@ -3176,22 +3219,15 @@ function applyFetchedQuestions(data) {
     }
   }
   
-  // Only override if we got real data for all decks
-  let valid = true;
+  // Override each deck and layer that came back. Layers that didn't (paid
+  // layers for a player who hasn't unlocked) keep the built in questions.
   for (const d of decks) {
     for (let l = 1; l <= 5; l++) {
-      if (freshEN[d][l].length === 0) {
-        valid = false;
-        break;
+      if (freshEN[d][l].length > 0) {
+        QUESTIONS[d][l] = freshEN[d][l];
+        QUESTIONS_ES[d][l] = freshES[d][l];
       }
     }
-    if (!valid) break;
-  }
-  
-  if (valid) {
-    // Override the global question objects
-    Object.assign(QUESTIONS, freshEN);
-    Object.assign(QUESTIONS_ES, freshES);
   }
 }
 
@@ -4202,6 +4238,11 @@ function unlockApp(code, tier) {
   } catch(e) {}
   updateLockIcons();
   closeUnlockModal();
+  try {
+    localStorage.removeItem(CACHE_KEY);
+    localStorage.removeItem(CACHE_EXPIRY_KEY);
+  } catch(e) {}
+  fetchQuestionsFromSupabase();
 }
 
 function updateLockIcons() {
@@ -4216,33 +4257,11 @@ function updateLockIcons() {
   }
 }
 
-function generateCode() {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let code = 'PEEL-';
-  for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
-  code += '-';
-  for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
-  return code;
-}
+// Unlock codes are checked by the redeem-code Edge Function against the
+// unlock_codes table, so no code is written in this page.
+const REDEEM_CODE_URL = SUPABASE_URL + '/functions/v1/redeem-code';
 
-async function saveCodeToSupabase(code, email) {
-  try {
-    await fetch(SUPABASE_URL + '/rest/v1/unlock_codes', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'apikey': SUPABASE_KEY,
-        'Authorization': 'Bearer ' + SUPABASE_KEY,
-        'Prefer': 'return=minimal'
-      },
-      body: JSON.stringify({ code: code, email: email || null })
-    });
-  } catch(e) {
-    console.error('Failed to save code:', e);
-  }
-}
-
-function redeemCode() {
+async function redeemCode() {
   const input = document.getElementById('code-input');
   const error = document.getElementById('code-error');
   const code = input.value.trim();
@@ -4253,12 +4272,29 @@ function redeemCode() {
     return;
   }
 
-  if (code === 'PeelDeeper021095') {
-    unlockApp(code, 'master');
-  } else {
-    error.textContent = 'Invalid code. Please check and try again.';
-    error.style.display = 'block';
+  try {
+    const res = await fetch(REDEEM_CODE_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': SUPABASE_KEY,
+        'Authorization': 'Bearer ' + SUPABASE_KEY
+      },
+      body: JSON.stringify({ code: code })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.ok) {
+      error.style.display = 'none';
+      unlockApp(code, data.tier || 'master');
+      return;
+    }
+    error.textContent = res.status === 429
+      ? 'Too many tries. Please wait a minute and try again.'
+      : 'Invalid code. Please check and try again.';
+  } catch (e) {
+    error.textContent = 'Couldn\'t check the code right now. Please try again.';
   }
+  error.style.display = 'block';
 }
 
 function showUnlockModal() {
