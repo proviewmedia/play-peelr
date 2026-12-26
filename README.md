@@ -18,7 +18,7 @@ The website and web version of Peelr, the conversation card game, live at
 | `manifest.json`, `sw.js`, `icons/` | Installable web app settings and the offline cache |
 | `robots.txt`, `sitemap.xml`, `og-image.*` | Search and link preview files |
 | `<month>-2026/`, `*.sql` | Monthly question sets as SQL, kept for reference |
-| `supabase/` | The `verify-purchase` Edge Function and the `unlock_codes` table SQL |
+| `supabase/` | Edge Functions (`verify-purchase`, `premium-questions`, `redeem-code`), the `unlock_codes` table SQL, and migrations |
 | `scripts/check-site.mjs` | The site check that CI runs |
 
 `css/`, `js/`, `DEPLOYMENT.md`, `FILE_OVERVIEW.md` and `QUICKSTART.md` are from the first
@@ -31,10 +31,28 @@ version of the site and are no longer used by any page.
   (read only, protected by row level security). A new set of 500 goes live each month.
 - **Unlocking** layers 2 to 5 on the web goes through Stripe Payment Links. After payment,
   Stripe sends the player back to `/play?session_id=...`, the `verify-purchase` Edge
-  Function confirms it with Stripe, and the browser remembers the unlock.
+  Function confirms it with Stripe and records it in `unlock_codes`, and the browser keeps
+  the session id as its proof of purchase. Unlock codes are checked by the `redeem-code`
+  function against `unlock_codes` (rows with `code` set), so no code is written in the page.
+- **Paid questions** come from the `premium-questions` function, which answers only for a
+  proof it finds in `unlock_codes` (and, for monthly, an active Stripe subscription). The
+  free layer is read from the table directly.
 - **Analytics**: Google Analytics 4 (`G-YTBV7M6D75`) on the home page and the game. The
   privacy page describes what is collected.
 - **Language**: English and Spanish, switched in the game's settings and saved on the device.
+
+## Edge Functions
+
+Deployed to the Supabase project `ulceqexaniglqqriwdpt`. `check-status` and
+`billing-portal` are deployed there too but their source isn't in this repo yet.
+
+```
+supabase functions deploy premium-questions --project-ref ulceqexaniglqqriwdpt
+supabase functions deploy redeem-code --project-ref ulceqexaniglqqriwdpt
+```
+
+They use the project's existing `STRIPE_SECRET_KEY` secret. Deploy them before merging
+any page change that calls them.
 
 ## Running it locally
 
