@@ -3388,6 +3388,12 @@ function getRandomSponsor() {
   };
 }
 
+// Question text comes from the database, so it is escaped before it goes
+// into the page. Otherwise a question containing markup would run as code.
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
 function showCard(index) {
   const container = document.getElementById('card-container');
   const card = allCards[index];
@@ -3398,9 +3404,9 @@ function showCard(index) {
       <div class="question-card sponsored-card" id="current-card" style="--accent:${accentColor}">
         <div class="sponsored-badge">✦ ${currentLanguage === 'es' ? 'MOMENTO PATROCINADO' : 'SPONSORED MOMENT'} ✦</div>
         <div class="sponsored-content">
-          <div class="sponsored-title">${card.title}</div>
-          <div class="sponsored-text">${card.text}</div>
-          <a href="${card.link}" target="_blank" class="sponsored-cta" onclick="event.stopPropagation();">${card.cta}</a>
+          <div class="sponsored-title">${escapeHtml(card.title)}</div>
+          <div class="sponsored-text">${escapeHtml(card.text)}</div>
+          <a href="${card.link}" target="_blank" class="sponsored-cta" onclick="event.stopPropagation();">${escapeHtml(card.cta)}</a>
         </div>
       </div>
     `;
@@ -3411,7 +3417,7 @@ function showCard(index) {
           <div class="category-label">${currentDeck.toUpperCase()}</div>
           <div class="layer-label">${currentLanguage === 'es' ? 'CAPA' : 'LAYER'} ${currentLayer}</div>
         </div>
-        <div class="question-text">${card.text}</div>
+        <div class="question-text">${escapeHtml(card.text)}</div>
         <div class="card-footer">
           <div class="swipe-hint">${t('swipe-hint')}</div>
           <div class="share-icon" onclick="event.stopPropagation(); shareQuestion();">

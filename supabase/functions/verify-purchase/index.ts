@@ -12,6 +12,18 @@ const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") ?? "", {
   httpClient: Stripe.createFetchHttpClient(),
 });
 
+// Only checkouts from Peelr's own payment links unlock Peelr. The same Stripe
+// account also sells other things (exhibit prints), and before this check any
+// paid checkout on the account unlocked lifetime access. Set
+// PEELR_PAYMENT_LINK_IDS (comma separated) to change the list.
+const PEELR_PAYMENT_LINKS = new Set(
+  (Deno.env.get("PEELR_PAYMENT_LINK_IDS") ??
+    "plink_1UAv4f4B3xICkowsa4CMgTzK,plink_1UAv4T4B3xICkowszmgJmZvT,plink_1TcDwl4B3xICkowsAVJO0uzG,plink_1TcDw64B3xICkowsMt6LNamp")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean),
+);
+
 const supabase = createClient(
   Deno.env.get("SUPABASE_URL") ?? "",
   Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "",
@@ -43,8 +55,16 @@ Deno.serve(async (req) => {
       expand: ["customer", "subscription"],
     });
 
-    if (session.payment_status !== "paid" && session.status !== "complete") {
+    // Both must hold: the checkout finished AND the money arrived. (The old
+    // check let a finished but unpaid checkout through.)
+    const paid = session.payment_status === "paid" || session.payment_status === "no_payment_required";
+    if (session.status !== "complete" || !paid) {
       return reply({ error: "session not paid" }, 402);
+    }
+
+    const link = typeof session.payment_link === "string" ? session.payment_link : session.payment_link?.id;
+    if (!link || !PEELR_PAYMENT_LINKS.has(link)) {
+      return reply({ error: "not a Peelr purchase" }, 403);
     }
 
     const tier = session.mode === "subscription" ? "monthly" : "lifetime";
