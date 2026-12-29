@@ -1,0 +1,15 @@
+# GitHub Pages builds this site with Jekyll. These files are for the team,
+# not visitors: the question sets (including paid layers) were being served
+# as public files at addresses like /december-2026/live-set.sql.
+exclude:
+  - "*.sql"
+  - june-2026-questions.sql
+  - august-2026
+  - september-2026
+  - october-2026
+  - november-2026
+  - december-2026
+  - supabase/
+  - scripts/
+  - "*.md"
+  - LICENSE
